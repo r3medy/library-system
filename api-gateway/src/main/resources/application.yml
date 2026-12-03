@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: members
+              uri: lb://members-service
+              predicates:
+                - Path=/api/auth/**,/api/members/**,/api-docs/members
+            - id: books
+              uri: lb://books-service
+              predicates:
+                - Path=/api/books/**,/api-docs/books
+            - id: loans
+              uri: lb://loans-service
+              predicates:
+                - Path=/api/loans/**,/api-docs/loans
+            - id: fines
+              uri: lb://fines-service
+              predicates:
+                - Path=/api/fines/**,/api-docs/fines
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: members
+        url: /api-docs/members
+      - name: books
+        url: /api-docs/books
+      - name: loans
+        url: /api-docs/loans
+      - name: fines
+        url: /api-docs/fines
